@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-155448-B415-StaynovaUnitIntervalQuasiLindelofProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $[0,1]\\times X$ quasi-Lindelöf for every Hausdorff quasi-Lindelöf space $X$?",
+          "title": "Staynova’s unit-interval product question for quasi-Lindelöf spaces",
+          "value": "The unit interval is the specific compact factor singled out by Staynova. The question asks whether taking this product preserves the countable selection property for open covers of all closed subsets."
+        },
+        "zh": {
+          "statement": "对每个 Hausdorff 拟 Lindelöf 空间 $X$，乘积空间 $[0,1]\\times X$ 是否仍是拟 Lindelöf 空间？",
+          "title": "Staynova 的拟 Lindelöf 空间与单位区间的乘积问题",
+          "value": "单位区间是 Staynova 在紧因子问题之后单独提出的情形。本题考察取这一乘积后，每个闭子集的开覆盖是否仍有并集闭包包含该闭子集的可数子族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Petra Staynova"
+        ],
+        "locator": "§1, printed and PDF p. 3, the second unnumbered Open Question after Proposition 1.12. Note 0.1 and Definition 1.2 are on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Petra Staynova posed the unit-interval question in the cited preprint. The fixed TrureTuring declaration listed in the references gives a full affirmative answer.",
+        "revision": "c57f2144cdc4f00835b935d647dfec4c2541e7c9",
+        "sha256": "d1b4cba8517f6b2bb3a0c9774ef8357f15aa7e69346a7247502263ea2e750c55"
+      },
+      "state": "preparing",
+      "target_digest": "7d95584f1928c5b18e70e628190b825f7873017f51f670a30d6188736e2209cb"
+    }
+  }
 }
