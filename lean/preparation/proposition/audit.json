@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal domain includes empty, finite, and infinite Hausdorff spaces when they satisfy the covering hypothesis.",
+      "clause": "hausdorff-input",
+      "conclusion": "For each input satisfying these requirements, the implication yields quasi-Lindelöfness of its interval product.",
+      "definitions": "TopologicalSpace specifies the topology and T2Space encodes the Hausdorff separation axiom.",
+      "dependencies": "Note 0.1 gives Hausdorffness and the second question on page 3 postulates quasi-Lindelöfness of X.",
+      "hypotheses": "The implication requires StaynovaIsQuasiLindelof X, the exact Definition 1.2 predicate on the input space.",
+      "nonvacuity": "A one-point space is Hausdorff and satisfies Definition 1.2, since a single member covers its nonempty closed subset.",
+      "quantifiers": "The universal binder covers every type X in universe u and all choices of its Hausdorff topology.",
+      "scope_and_credit": "The input conditions belong to Petra Staynova’s interval question in the December 2012 version of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both 0 and 1 are members of the real subtype. The acknowledgement on page 3 records the earlier notation for the discrete pair and explains the separate lemma.",
+      "clause": "interval-and-topology",
+      "conclusion": "The product in the Lean predicate has the interval as first factor, following the order of the question.",
+      "definitions": "Mathlib unitInterval is the real subtype Set.Icc 0 1 with the subspace topology, and × carries the product topology.",
+      "dependencies": "The source identifies the unit interval on page 3, and Mathlib supplies its real subtype and the product topology.",
+      "hypotheses": "The real interval carries its usual Hausdorff topology and the second factor supplies its topology and T2Space instance.",
+      "nonvacuity": "The interval contains 0 and 1 and the second factor may be a Hausdorff singleton, yielding a nonempty product.",
+      "quantifiers": "The interval is fixed throughout the universally quantified assertion and X ranges over the eligible spaces.",
+      "scope_and_credit": "Petra Staynova posed this fixed-factor question on page 3. Proposition 1.13 and Lemma 1.14 concern finite discrete factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "F may be empty or equal to the entire ambient space. An empty cover can satisfy the inclusion hypothesis when F is empty.",
+      "clause": "closed-set-open-cover",
+      "conclusion": "The selected subfamily is drawn from the cover quantified for that specific closed set.",
+      "definitions": "An ambient-open cover is expressed by IsOpen U for each U in 𝒰 and by F ⊆ ⋃₀ 𝒰.",
+      "dependencies": "Definition 1.2 on page 1 explicitly requires closed subsets and families of sets open in the ambient space.",
+      "hypotheses": "IsClosed F, openness of each member, and inclusion of F in the full union are required before a witness is requested.",
+      "nonvacuity": "The family consisting of the whole ambient space is an ambient-open cover of every closed F.",
+      "quantifiers": "For every closed F there is an independent universal quantifier over all set families 𝒰 in the ambient space.",
+      "scope_and_credit": "Staynova states the quantifiers in Definition 1.2 and attributes the covering property to Arhangelskii in the surrounding discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty witness is allowed for empty F. A finite witness is allowed whenever it has the required closure property.",
+      "clause": "countable-subfamily",
+      "conclusion": "The chosen family is at most countable and consists of members of the given cover.",
+      "definitions": "The notation ∃ 𝒱 ⊆ 𝒰 introduces a family of sets with an inclusion constraint, and 𝒱.Countable counts the family itself.",
+      "dependencies": "Definition 1.2 calls for a countable subfamily of the original open covering family.",
+      "hypotheses": "The witness is required under the closedness, ambient openness and cover conditions in the preceding Lean lines.",
+      "nonvacuity": "For a cover consisting of the entire space, that single member is a countable selection.",
+      "quantifiers": "Each admissible pair F and 𝒰 has its own existentially quantified witness 𝒱.",
+      "scope_and_credit": "The countable selection is part of the covering predicate stated by Petra Staynova in Definition 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty family, the union and its closure are empty, which suffices when F is empty.",
+      "clause": "ambient-closure",
+      "conclusion": "Every point of the closed subset belongs to the ambient closure of the union of the countably many chosen open sets.",
+      "definitions": "Lean first takes the set union ⋃₀ 𝒱 and then applies closure in the topology of the ambient space.",
+      "dependencies": "The clause uses Definition 1.2 on page 1, whose dense-union interpretation also appears in Example 1.7 on page 2.",
+      "hypotheses": "The covering hypothesis is containment in the union of 𝒰. The conclusion uses the selected family 𝒱 and its ambient closure.",
+      "nonvacuity": "When F is nonempty, the containment requires the selected union to meet every ambient neighborhood of each point of F.",
+      "quantifiers": "The closure containment must hold for the very same existential witness selected for each pair F and 𝒰.",
+      "scope_and_credit": "The target applies Staynova’s closure criterion to X in the premise and to unitInterval × X in the conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product with empty X is empty. With singleton X, the product is homeomorphic to the closed interval.",
+      "clause": "product-conclusion",
+      "conclusion": "The frozen proposition gives a positive answer by asserting quasi-Lindelöfness of the resulting product.",
+      "definitions": "StaynovaIsQuasiLindelof (unitInterval × X) applies Definition 1.2 after instantiating its ambient space with the topological product.",
+      "dependencies": "The implication follows the second question after Proposition 1.12 and instantiates the covering predicate supplied by Definition 1.2.",
+      "hypotheses": "The arbitrary factor is Hausdorff and quasi-Lindelöf. The other factor is the usual real closed interval.",
+      "nonvacuity": "Once an input has the stated property, every suitable product cover triggers the countable selection obligation.",
+      "quantifiers": "The implication holds for every eligible X and the consequent quantifies over every closed subset and every ambient-open cover in the product.",
+      "scope_and_credit": "Staynova posed the question in 2012. The fixed TrureTuring declaration provides the full affirmative answer for this interval.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a86ebde8e09667f8bdc2968875e7722b289f9906cf5c499ea772bd16238179d0",
+  "repository": "lean4human/L4H-20261209-155448-B415-StaynovaUnitIntervalQuasiLindelofProduct",
+  "reviewer_operation": "site-review-DNS6LlupbVOpwZLHCukrSzUzRKn9ZI8MQlb6C-tnuV0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README records the second unnumbered question after Proposition 1.12, the Hausdorff convention, the usual real unit interval, the product topology and the entire Definition 1.2 covering property. The clauses account for both universal cover quantifiers, closedness, ambient openness, the cover inclusion, the existential countable subfamily and containment in the ambient closure of its union. The Lean target uses the same predicate on X and on unitInterval × X and fixes the affirmative direction. The arbitrary compact-factor question has a separate coordinate on the same page.",
+  "source_digest": "d1b4cba8517f6b2bb3a0c9774ef8357f15aa7e69346a7247502263ea2e750c55",
+  "target_id": "proposition"
+}

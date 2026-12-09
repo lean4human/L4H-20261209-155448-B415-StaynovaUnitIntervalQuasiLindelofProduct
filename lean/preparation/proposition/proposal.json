@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "for every Hausdorff quasi-Lindelöf space $X$?",
+      "id": "hausdorff-input",
+      "lean_fragment": "∀ (X : Type u) [TopologicalSpace X] [T2Space X],\n    StaynovaIsQuasiLindelof X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real unit interval $[0,1]\\subseteq\\mathbb R$ has the usual subspace topology, and $[0,1]\\times X$ has the product topology.",
+      "id": "interval-and-topology",
+      "lean_fragment": "StaynovaIsQuasiLindelof X → StaynovaIsQuasiLindelof (unitInterval × X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every closed set $F\\subseteq Z$ and every family $\\mathcal{U}$ of open subsets of $Z$ with $F\\subseteq\\bigcup\\mathcal{U}$",
+      "id": "closed-set-open-cover",
+      "lean_fragment": "∀ F : Set X, IsClosed F →\n    ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → F ⊆ ⋃₀ 𝒰 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a countable subfamily $\\mathcal{V}\\subseteq\\mathcal{U}$",
+      "id": "countable-subfamily",
+      "lean_fragment": "∃ 𝒱 ⊆ 𝒰, 𝒱.Countable ∧ F ⊆ closure (⋃₀ 𝒱)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $F\\subseteq\\overline{\\bigcup\\mathcal{V}}$, where the closure is taken in $Z$.",
+      "id": "ambient-closure",
+      "lean_fragment": "𝒱.Countable ∧ F ⊆ closure (⋃₀ 𝒱)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $[0,1]\\times X$ quasi-Lindelöf for every Hausdorff quasi-Lindelöf space $X$?",
+      "id": "product-conclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (X : Type u) [TopologicalSpace X] [T2Space X],\n    StaynovaIsQuasiLindelof X → StaynovaIsQuasiLindelof (unitInterval × X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c57f2144cdc4f00835b935d647dfec4c2541e7c9",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the full affirmative possibility for every Hausdorff quasi-Lindelöf space. Definition 1.2 is applied both to the input space and to its interval product.",
+      "credit": "Petra Staynova posed the question in arXiv:1212.2869v1. The pinned TrureTuring theorem answers the interval question affirmatively. The archive leaves publication priority for the exact result unresolved.",
+      "motivation": "Staynova asks whether taking the product with the real closed unit interval preserves quasi-Lindelöfness. The question focuses on a particular compact factor.",
+      "statement": "Is $[0,1]\\times X$ quasi-Lindelöf for every Hausdorff quasi-Lindelöf space $X$?",
+      "title": "Staynova’s unit-interval product question for quasi-Lindelöf spaces"
+    },
+    "zh": {
+      "contribution": "Lean 将该提问的肯定方向固定为全称命题，对任意 Hausdorff 拟 Lindelöf 空间及其单位区间乘积应用定义 1.2。",
+      "credit": "Petra Staynova 在 arXiv:1212.2869v1 提出此问。固定版本的 TrureTuring 定理给出肯定回答，档案对该结果的发表优先权保留未决状态。",
+      "motivation": "Staynova 在任意紧因子的问题之后，单独询问取实单位闭区间的乘积是否保持拟 Lindelöf 性。",
+      "statement": "对每个 Hausdorff 拟 Lindelöf 空间 $X$，乘积空间 $[0,1]\\times X$ 是否仍是拟 Lindelöf 空间？",
+      "title": "Staynova 的拟 Lindelöf 空间与单位区间的乘积问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-155448-B415-StaynovaUnitIntervalQuasiLindelofProduct",
+  "review_scope": {
+    "boundary_cases": "The closed interval contains 0 and 1. The formula allows the empty space, the empty closed subset, the whole ambient space and finite countable selections. The page 3 acknowledgements identify the earlier discrete-pair notation as a typo.",
+    "correspondence": {
+      "conclusion": "The same covering predicate holds on the product of the usual real closed interval and X, equipped with the product topology.",
+      "correspondence": "The frozen statement and Lean implication have the same arbitrary input space, closed real interval, and covering property. The final Lean application instantiates that property on unitInterval × X.",
+      "definitions": "Definition 1.2 on page 1 tests every closed subset against every cover by ambient open sets and asks for a countable subfamily whose union has ambient closure containing that subset.",
+      "hypotheses": "Note 0.1 on page 1 imposes Hausdorffness. Lean quantifies over arbitrary X with TopologicalSpace and T2Space and assumes StaynovaIsQuasiLindelof X.",
+      "reviewer": "site-review-DNS6LlupbVOpwZLHCukrSzUzRKn9ZI8MQlb6C-tnuV0",
+      "scope": "The current target corresponds to the second unnumbered question on page 3. The immediately preceding question uses an arbitrary compact Hausdorff factor and has its own source coordinate.",
+      "source_statement": "The second unnumbered Open Question after Proposition 1.12 on printed and PDF page 3 asks whether the product of the unit interval with a quasi-Lindelöf space is quasi-Lindelöf."
+    },
+    "dependencies": "Note 0.1, Definition 1.2 and the second question on page 3 supply the statement. Mathlib supplies the real interval with its subtype topology, product topology, open and closed sets, countability and closure.",
+    "domains": "X ranges over types in universe u with an arbitrary Hausdorff topology. The interval is the real subtype Icc 0 1. At each application of the predicate, F and the members of the cover are subsets of the ambient space.",
+    "nonvacuity": "A Hausdorff singleton satisfies the covering predicate: for a nonempty F, an open cover contains a member covering its sole point. The empty F allows an empty selection.",
+    "preparer": "site-publication-c57f2144cdc4f00835b935d647dfec4c2541e7c9",
+    "reviewer": "site-review-DNS6LlupbVOpwZLHCukrSzUzRKn9ZI8MQlb6C-tnuV0",
+    "source_sha256": "d1b4cba8517f6b2bb3a0c9774ef8357f15aa7e69346a7247502263ea2e750c55",
+    "target_digest": "7d95584f1928c5b18e70e628190b825f7873017f51f670a30d6188736e2209cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Petra Staynova"
+    ],
+    "locator": "§1, printed and PDF p. 3, the second unnumbered Open Question after Proposition 1.12. Note 0.1 and Definition 1.2 are on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Petra Staynova posed the unit-interval question in the cited preprint. The fixed TrureTuring declaration listed in the references gives a full affirmative answer.",
+    "revision": "c57f2144cdc4f00835b935d647dfec4c2541e7c9",
+    "sha256": "d1b4cba8517f6b2bb3a0c9774ef8357f15aa7e69346a7247502263ea2e750c55"
+  },
+  "source_digest": "d1b4cba8517f6b2bb3a0c9774ef8357f15aa7e69346a7247502263ea2e750c55",
+  "sources": {
+    "README.md": {
+      "sha256": "d1b4cba8517f6b2bb3a0c9774ef8357f15aa7e69346a7247502263ea2e750c55"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set TopologicalSpace\nopen scoped Topology\n\nuniverse u\n\n/-- Staynova's Definition 1.2, with closure in the ambient space. -/\ndef StaynovaIsQuasiLindelof (X : Type u) [TopologicalSpace X] : Prop :=\n  ∀ F : Set X, IsClosed F →\n    ∀ 𝒰 : Set (Set X), (∀ U ∈ 𝒰, IsOpen U) → F ⊆ ⋃₀ 𝒰 →\n      ∃ 𝒱 ⊆ 𝒰, 𝒱.Countable ∧ F ⊆ closure (⋃₀ 𝒱)\n\n/-- The unit interval times any Hausdorff quasi-Lindelöf space is quasi-Lindelöf. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (X : Type u) [TopologicalSpace X] [T2Space X],\n    StaynovaIsQuasiLindelof X → StaynovaIsQuasiLindelof (unitInterval × X)\n",
+    "state": "preparing",
+    "target_digest": "7d95584f1928c5b18e70e628190b825f7873017f51f670a30d6188736e2209cb"
+  },
+  "target_id": "proposition"
+}
