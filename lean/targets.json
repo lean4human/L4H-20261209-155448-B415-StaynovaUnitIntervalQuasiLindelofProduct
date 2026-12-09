@@ -24,6 +24,30 @@
           "value": "单位区间是 Staynova 在紧因子问题之后单独提出的情形。本题考察取这一乘积后，每个闭子集的开覆盖是否仍有并集闭包包含该闭子集的可数子族。"
         }
       },
+      "review": {
+        "boundary_cases": "The closed interval contains 0 and 1. The formula allows the empty space, the empty closed subset, the whole ambient space and finite countable selections. The page 3 acknowledgements identify the earlier discrete-pair notation as a typo.",
+        "correspondence": {
+          "conclusion": "The same covering predicate holds on the product of the usual real closed interval and X, equipped with the product topology.",
+          "correspondence": "The frozen statement and Lean implication have the same arbitrary input space, closed real interval, and covering property. The final Lean application instantiates that property on unitInterval × X.",
+          "definitions": "Definition 1.2 on page 1 tests every closed subset against every cover by ambient open sets and asks for a countable subfamily whose union has ambient closure containing that subset.",
+          "hypotheses": "Note 0.1 on page 1 imposes Hausdorffness. Lean quantifies over arbitrary X with TopologicalSpace and T2Space and assumes StaynovaIsQuasiLindelof X.",
+          "reviewer": "site-review-DNS6LlupbVOpwZLHCukrSzUzRKn9ZI8MQlb6C-tnuV0",
+          "scope": "The current target corresponds to the second unnumbered question on page 3. The immediately preceding question uses an arbitrary compact Hausdorff factor and has its own source coordinate.",
+          "source_statement": "The second unnumbered Open Question after Proposition 1.12 on printed and PDF page 3 asks whether the product of the unit interval with a quasi-Lindelöf space is quasi-Lindelöf."
+        },
+        "dependencies": "Note 0.1, Definition 1.2 and the second question on page 3 supply the statement. Mathlib supplies the real interval with its subtype topology, product topology, open and closed sets, countability and closure.",
+        "domains": "X ranges over types in universe u with an arbitrary Hausdorff topology. The interval is the real subtype Icc 0 1. At each application of the predicate, F and the members of the cover are subsets of the ambient space.",
+        "evidence": {
+          "audit_sha256": "fe244dbd7238ce1fb6739ec134cef2a8eec7c4890de2670efc6566029864d08d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a86ebde8e09667f8bdc2968875e7722b289f9906cf5c499ea772bd16238179d0"
+        },
+        "nonvacuity": "A Hausdorff singleton satisfies the covering predicate: for a nonempty F, an open cover contains a member covering its sole point. The empty F allows an empty selection.",
+        "preparer": "site-publication-c57f2144cdc4f00835b935d647dfec4c2541e7c9",
+        "reviewer": "site-review-DNS6LlupbVOpwZLHCukrSzUzRKn9ZI8MQlb6C-tnuV0",
+        "source_sha256": "d1b4cba8517f6b2bb3a0c9774ef8357f15aa7e69346a7247502263ea2e750c55",
+        "target_digest": "7d95584f1928c5b18e70e628190b825f7873017f51f670a30d6188736e2209cb"
+      },
       "source": {
         "authors": [
           "Petra Staynova"
@@ -34,7 +58,7 @@
         "revision": "c57f2144cdc4f00835b935d647dfec4c2541e7c9",
         "sha256": "d1b4cba8517f6b2bb3a0c9774ef8357f15aa7e69346a7247502263ea2e750c55"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d95584f1928c5b18e70e628190b825f7873017f51f670a30d6188736e2209cb"
     }
   }
